@@ -1,0 +1,41 @@
+{
+  "name": "app-release-notes",
+  "version": "1.0.0",
+  "description": "CLI tool to translate app release notes to 40+ languages for App Store and Play Store using OpenAI",
+  "main": "src/index.js",
+  "type": "module",
+  "bin": {
+    "release-notes": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "translate": "node src/index.js"
+  },
+  "keywords": [
+    "fastlane",
+    "app-store",
+    "play-store",
+    "release-notes",
+    "translation",
+    "localization",
+    "ios",
+    "android",
+    "openai",
+    "gpt",
+    "i18n"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "dependencies": {
+    "chalk": "^5.0.0",
+    "commander": "^12.0.0",
+    "dotenv": "^16.0.0",
+    "inquirer": "^9.0.0",
+    "openai": "^4.0.0",
+    "ora": "^8.0.0"
+  }
+}
