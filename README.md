@@ -68,8 +68,8 @@ This CLI tool:
 
 ```bash
 # Clone the repo
-git clone https://github.com/user/app-release-notes.git
-cd app-release-notes
+git clone https://github.com/quardianwolf/release-notes-ai.git
+cd release-notes-ai
 
 # Install dependencies
 npm install
