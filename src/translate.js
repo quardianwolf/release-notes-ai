@@ -11,7 +11,7 @@ export async function translateText(text, targetLanguage, languageName) {
     throw new Error("OpenAI not initialized. Call initOpenAI first.");
   }
 
-  // İngilizce ise çevirme
+  // Skip translation if English
   if (targetLanguage === "en" || targetLanguage === "en-US") {
     return text;
   }
@@ -43,10 +43,10 @@ Rules:
   return response.choices[0].message.content.trim();
 }
 
-// Batch çeviri - tüm dillere paralel çeviri (rate limit için chunk'lara böler)
+// Batch translation - parallel translation to all languages (splits into chunks for rate limiting)
 export async function translateToAllLanguages(text, languages, onProgress) {
   const results = [];
-  const BATCH_SIZE = 5; // Rate limit için 5'li gruplar
+  const BATCH_SIZE = 5; // 5 items per batch for rate limiting
 
   for (let i = 0; i < languages.length; i += BATCH_SIZE) {
     const batch = languages.slice(i, i + BATCH_SIZE);

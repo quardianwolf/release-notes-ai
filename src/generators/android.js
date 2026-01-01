@@ -2,12 +2,12 @@ import fs from "fs/promises";
 import path from "path";
 
 /**
- * Android Play Store için changelog dosyaları oluşturur
+ * Creates changelog files for Android Play Store
  */
 
 /**
- * Fastlane Supply formatında dosya oluşturur
- * Yapı: fastlane/metadata/android/{lang}/changelogs/{versionCode}.txt
+ * Creates files in Fastlane Supply format
+ * Structure: fastlane/metadata/android/{lang}/changelogs/{versionCode}.txt
  */
 export async function generateAndroidFastlaneFiles(translations, outputDir, versionCode = "default") {
   const metadataDir = path.join(outputDir, "fastlane", "metadata", "android");
@@ -28,8 +28,8 @@ export async function generateAndroidFastlaneFiles(translations, outputDir, vers
 }
 
 /**
- * Google Play Console'a direkt copy-paste için format
- * Kullanıcının gösterdiği format:
+ * Format for direct copy-paste to Google Play Console
+ * Format:
  * <en-US>
  * Release notes here
  * </en-US>
@@ -54,7 +54,7 @@ export async function generatePlayStoreFormat(translations, outputDir) {
 }
 
 /**
- * Kolay copy-paste için markdown formatında tüm çevirileri listeler
+ * Lists all translations in markdown format for easy copy-paste
  */
 export async function generateAndroidMarkdown(translations, outputDir) {
   const lines = ["# Android Release Notes - All Languages", "", "Copy-paste each section to Play Console", ""];

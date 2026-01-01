@@ -1,5 +1,5 @@
-// App Store ve Play Store dil kodları mapping
-// iOS (App Store Connect) ve Android (Google Play) farklı format kullanıyor
+// App Store and Play Store language code mapping
+// iOS (App Store Connect) and Android (Google Play) use different formats
 
 export const languages = [
   // English variants
@@ -63,6 +63,7 @@ export const languages = [
   { name: "Croatian", ios: "hr", android: "hr", code: "hr" },
   { name: "Catalan", ios: "ca", android: "ca", code: "ca" },
   { name: "Malay", ios: "ms", android: "ms", code: "ms" },
+  { name: "Malay (Malaysia)", ios: null, android: "ms-MY", code: "ms-MY" },
 
   // Additional languages (Android only - ios: null)
   { name: "Afrikaans", ios: null, android: "af", code: "af" },
@@ -99,9 +100,13 @@ export const languages = [
   { name: "Tamil", ios: null, android: "ta-IN", code: "ta" },
   { name: "Telugu", ios: null, android: "te-IN", code: "te" },
   { name: "Zulu", ios: null, android: "zu", code: "zu" },
+  { name: "Mongolian", ios: null, android: "mn-MN", code: "mn" },
+  { name: "Punjabi", ios: null, android: "pa", code: "pa" },
+  { name: "Sinhala", ios: null, android: "si-LK", code: "si" },
+  { name: "Urdu", ios: null, android: "ur", code: "ur" },
 ];
 
-// Sadece belirli dilleri seçmek için helper
+// Helper to select specific languages only
 export function filterLanguages(codes) {
   if (!codes || codes.length === 0) return languages;
   return languages.filter(lang =>
@@ -111,17 +116,17 @@ export function filterLanguages(codes) {
   );
 }
 
-// iOS destekli dilleri getir (ios != null)
+// Get iOS supported languages (ios != null)
 export function getIOSLanguages() {
   return languages.filter(l => l.ios !== null);
 }
 
-// Android destekli dilleri getir
+// Get Android supported languages
 export function getAndroidLanguages() {
   return languages;
 }
 
-// Dil isimlerini listele
+// List language names
 export function getLanguageNames() {
   return languages.map(l => l.name);
 }

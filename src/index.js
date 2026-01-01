@@ -16,7 +16,7 @@ import { generateAndroidFastlaneFiles, generatePlayStoreFormat, generateAndroidM
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// .env dosyasını yükle
+// Load .env file
 dotenv.config();
 
 const program = new Command();
@@ -38,7 +38,7 @@ program
   .action(async (text, options) => {
     console.log(chalk.blue("\n🚀 Release Notes Translator\n"));
 
-    // API Key kontrolü
+    // API Key check
     const apiKey = options.apiKey || process.env.OPENAI_API_KEY;
     if (!apiKey) {
       console.log(chalk.red("❌ OpenAI API key required!"));
@@ -71,18 +71,18 @@ program
     console.log(chalk.gray("📝 Release notes:"));
     console.log(chalk.white(`   "${releaseNotes.substring(0, 100)}${releaseNotes.length > 100 ? "..." : ""}"\n`));
 
-    // Platform'a göre dil seçimi
+    // Select languages based on platform
     let selectedLanguages;
     if (options.iosOnly) {
       selectedLanguages = getIOSLanguages();
     } else if (options.androidOnly) {
       selectedLanguages = getAndroidLanguages();
     } else {
-      // Her iki platform için tüm diller (unique)
+      // All languages for both platforms (unique)
       selectedLanguages = languages;
     }
 
-    // Manuel dil seçimi varsa filtrele
+    // Filter if manual language selection is provided
     if (options.langs) {
       const codes = options.langs.split(",").map((c) => c.trim());
       selectedLanguages = selectedLanguages.filter(
@@ -96,7 +96,7 @@ program
 
     console.log(chalk.blue(`🌍 Translating to ${selectedLanguages.length} languages...\n`));
 
-    // Çeviri progress
+    // Translation progress
     const spinner = ora("Starting translations...").start();
     let completed = 0;
 
@@ -111,14 +111,14 @@ program
 
     spinner.succeed(`Completed ${translations.filter((t) => t.translated).length}/${selectedLanguages.length} translations`);
 
-    // Hata kontrolü
+    // Error check
     const failed = translations.filter((t) => t.error);
     if (failed.length > 0) {
       console.log(chalk.yellow(`\n⚠️  ${failed.length} translation(s) failed:`));
       failed.forEach((f) => console.log(chalk.gray(`   - ${f.name}: ${f.error}`)));
     }
 
-    // Dosya oluşturma
+    // File generation
     const outputDir = path.resolve(options.output);
     console.log(chalk.blue(`\n📁 Generating files in: ${outputDir}\n`));
 
@@ -126,14 +126,14 @@ program
 
     try {
       if (!options.androidOnly) {
-        // iOS files - sadece iOS destekleyen diller
+        // iOS files - only iOS supported languages
         const iosTranslations = translations.filter(t => t.ios !== null);
         await generateiOSFiles(iosTranslations, outputDir);
         await generateDeliverfile(outputDir);
       }
 
       if (!options.iosOnly) {
-        // Android files - tüm diller
+        // Android files - all languages
         await generateAndroidFastlaneFiles(translations, outputDir, options.versionCode);
         await generatePlayStoreFormat(translations, outputDir);
         await generateAndroidMarkdown(translations, outputDir);
@@ -175,7 +175,7 @@ program
     }
   });
 
-// Dil listesi komutu
+// Language list command
 program
   .command("langs")
   .description("List all supported languages")

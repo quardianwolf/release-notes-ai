@@ -2,8 +2,8 @@ import fs from "fs/promises";
 import path from "path";
 
 /**
- * Fastlane iOS metadata formatında dosya oluşturur
- * Yapı: fastlane/metadata/{lang}/release_notes.txt
+ * Creates files in Fastlane iOS metadata format
+ * Structure: fastlane/metadata/{lang}/release_notes.txt
  */
 export async function generateiOSFiles(translations, outputDir) {
   const metadataDir = path.join(outputDir, "fastlane", "metadata");
@@ -24,25 +24,25 @@ export async function generateiOSFiles(translations, outputDir) {
 }
 
 /**
- * Fastlane Deliverfile template oluşturur
+ * Creates Fastlane Deliverfile template
  */
 export async function generateDeliverfile(outputDir) {
   const content = `# Fastlane Deliverfile
-# Bu dosya fastlane deliver komutu için konfigürasyon sağlar
+# This file provides configuration for fastlane deliver command
 
-# Metadata klasörü
+# Metadata directory
 metadata_path "./fastlane/metadata"
 
-# Binary upload'ı atla (sadece metadata güncelle)
+# Skip binary upload (only update metadata)
 skip_binary_upload true
 
-# Screenshot upload'ı atla
+# Skip screenshot upload
 skip_screenshots true
 
-# Otomatik submit etme, sadece metadata güncelle
+# Don't auto submit, only update metadata
 submit_for_review false
 
-# Fiyat değişikliklerini atla
+# Skip app version update
 skip_app_version_update false
 `;
 
